@@ -1,4 +1,4 @@
-// 35 Atlas-taxonomy techniques.
+// The Atlas techniques.
 // Source: closer-curriculum/research/layers/L4-technique/atlas-crossref.md (v0.1, locked).
 
 import type { Technique } from "./types";
