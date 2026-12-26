@@ -86,7 +86,6 @@ Part of the **Closer Foundation** research program.
 - [`closing-evidence-atlas`](https://github.com/Moranetz/closing-evidence-atlas) — Bayesian meta-analysis of 35 closing techniques.
 - [`closer-curriculum`](https://github.com/Moranetz/closer-curriculum) — the pedagogy this drills against.
 - [`sales-instrument`](https://github.com/Moranetz/sales-instrument) — pre-registered outreach A/B test; outcome-ledger reference architecture.
-- [`close-detector`](https://github.com/Moranetz/close-detector) — transcript technique tagger (stub).
 
 ## Stub-era docs
 

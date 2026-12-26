@@ -115,7 +115,7 @@ export async function personaTurn({
   });
 
   const block = response.content[0];
-  if (block.type !== "text") {
+  if (!block || block.type !== "text") {
     throw new Error("Unexpected response block type from Anthropic.");
   }
   return block.text;
@@ -207,7 +207,7 @@ Return ONLY valid JSON matching this shape (no markdown fences, no commentary):
   });
 
   const block = response.content[0];
-  if (block.type !== "text") {
+  if (!block || block.type !== "text") {
     throw new Error("Unexpected response block type from Anthropic.");
   }
 
@@ -220,16 +220,19 @@ Return ONLY valid JSON matching this shape (no markdown fences, no commentary):
   }
   const parsed = JSON.parse(raw.slice(jsonStart, jsonEnd + 1));
 
+  const num = (v: unknown): number =>
+    typeof v === "number" && Number.isFinite(v) ? v : 0;
+  const deliveryCleanness = num(parsed.deliveryCleanness);
+  const recognitionCorrectness = num(parsed.recognitionCorrectness);
+  const personaResponseMatch = num(parsed.personaResponseMatch);
+
   const composite =
-    (parsed.deliveryCleanness *
-      parsed.recognitionCorrectness *
-      parsed.personaResponseMatch) /
-    100;
+    (deliveryCleanness * recognitionCorrectness * personaResponseMatch) / 100;
 
   return {
-    deliveryCleanness: parsed.deliveryCleanness,
-    recognitionCorrectness: parsed.recognitionCorrectness,
-    personaResponseMatch: parsed.personaResponseMatch,
+    deliveryCleanness,
+    recognitionCorrectness,
+    personaResponseMatch,
     composite: Math.round(composite * 10) / 10,
     techniquesObservedDeployed: parsed.techniquesObservedDeployed ?? [],
     techniquesIntendedNotDeployed: parsed.techniquesIntendedNotDeployed ?? [],
