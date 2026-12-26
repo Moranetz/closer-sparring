@@ -2,9 +2,7 @@
 
 The first version of [Closer Gym](https://github.com/Moranetz/closer-gym). Use that one if you want to practice: it has the same 15 buyers, plus puzzles, ratings and a move-by-move review.
 
-This version does one thing. You pick a buyer, say which techniques you plan to use, and have the conversation. At the end you see a score, the techniques you used without meaning to, and what the buyer was secretly deciding on the whole time.
-
-That last part is why I've kept it up. Each buyer has a reason they give and a different reason that decides it, and you only find out whether you uncovered it once the call is over.
+This version does one thing. You pick a buyer, say which techniques you plan to use, and have the conversation. At the end you get a score and find out what the buyer was really deciding on. Closer Gym now does all of this, so I've stopped working on this one.
 
 ## Run it
 

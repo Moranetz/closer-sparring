@@ -43,7 +43,7 @@ export default function About() {
           </li>
           <li>
             <span className="marginalia mr-2">ii.</span>
-            A calibration instrument — your pre-registered intent vs. what
+            A calibration instrument — what you planned vs. what
             actually fired in your turns.
           </li>
           <li>

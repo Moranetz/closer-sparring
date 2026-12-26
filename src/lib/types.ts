@@ -106,7 +106,7 @@ export interface Scorecard {
   deliveryCleanness: number; // 0-10
   recognitionCorrectness: number; // 0-10
   personaResponseMatch: number; // 0-10
-  composite: number; // product / 100
+  composite: number; // cube root of the product of the three scores, 0-10
   techniquesObservedDeployed: string[];
   techniquesIntendedNotDeployed: string[];
   techniquesUnintentionalDeployed: string[];

@@ -226,8 +226,8 @@ Return ONLY valid JSON matching this shape (no markdown fences, no commentary):
   const recognitionCorrectness = num(parsed.recognitionCorrectness);
   const personaResponseMatch = num(parsed.personaResponseMatch);
 
-  const composite =
-    (deliveryCleanness * recognitionCorrectness * personaResponseMatch) / 100;
+  // Cube root keeps the result on the same 0-10 scale: three 7s give 7, and a zero anywhere still gives 0.
+  const composite = Math.cbrt(deliveryCleanness * recognitionCorrectness * personaResponseMatch);
 
   return {
     deliveryCleanness,
