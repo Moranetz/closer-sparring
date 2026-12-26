@@ -83,9 +83,9 @@ MIT — see `LICENSE`.
 
 Part of the **Closer Foundation** research program.
 
-- [`closing-evidence-atlas`](https://github.com/Moranetz/closing-evidence-atlas) — Bayesian meta-analysis of 35 closing techniques.
+- [`closing-evidence-atlas`](https://github.com/Moranetz/closing-evidence-atlas) — a search for experiments behind sales-closing techniques; several early results have been corrected.
 - [`closer-curriculum`](https://github.com/Moranetz/closer-curriculum) — the pedagogy this drills against.
-- [`sales-instrument`](https://github.com/Moranetz/sales-instrument) — pre-registered outreach A/B test; outcome-ledger reference architecture.
+- [`sales-instrument`](https://github.com/Moranetz/sales-instrument) — a planned outreach A/B test that has not started; outcome-ledger reference architecture.
 
 ## Stub-era docs
 

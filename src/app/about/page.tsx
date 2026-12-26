@@ -19,8 +19,8 @@ export default function About() {
           >
             Closer Curriculum
           </a>{" "}
-          — a behavioral-mechanics curriculum for sales mastery built on a
-          pre-registered Bayesian meta-analysis of 35 closing techniques.
+          — a sales curriculum built on a search for experiments behind common
+          closing techniques.
         </p>
 
         <p>
