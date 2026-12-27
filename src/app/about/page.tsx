@@ -49,7 +49,7 @@ export default function About() {
           <li>
             <span className="marginalia mr-2">iii.</span>
             A folklore-detector — the technique selector marks
-            untested-in-database moves explicitly.
+            moves with no test found, which isn&apos;t proof that nobody tested them.
           </li>
         </ul>
 
