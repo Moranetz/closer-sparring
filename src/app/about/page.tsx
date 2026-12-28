@@ -70,8 +70,9 @@ export default function About() {
           </li>
           <li>
             <span className="marginalia mr-2">iii.</span>
-            A multi-user product yet. Sessions are local-only in v0.1; nothing
-            leaves your browser.
+            A multi-user product yet. Sessions are saved only in this browser.
+            What you type is sent to Anthropic, which plays the buyer and
+            scores you.
           </li>
         </ul>
 
