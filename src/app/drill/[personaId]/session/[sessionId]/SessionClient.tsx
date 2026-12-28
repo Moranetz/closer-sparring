@@ -37,6 +37,13 @@ export default function SessionClient({
       setError("Session not found in local storage. Start a new drill.");
       return;
     }
+    // The tab can close while the buyer is answering. Hand that line back instead of leaving it unanswered.
+    const last = s.turns[s.turns.length - 1];
+    if (last?.role === "operator" && !s.scorecard) {
+      setInput(last.text);
+      setSession({ ...s, turns: s.turns.slice(0, -1) });
+      return;
+    }
     setSession(s);
   }, [sessionId]);
 
@@ -48,7 +55,7 @@ export default function SessionClient({
   }, [session?.turns.length, busy]);
 
   async function send() {
-    if (!session || !input.trim() || busy) return;
+    if (!session || !input.trim() || busy || endingSession) return;
     const operatorText = input.trim();
     setInput("");
     setBusy(true);
@@ -94,7 +101,11 @@ export default function SessionClient({
       saveSession(afterPersona);
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Unknown error";
-      setError(msg);
+      // No answer came, so the line goes back in the box.
+      setSession(session);
+      saveSession(session);
+      setInput(operatorText);
+      setError(`${msg} Your line is back in the box, so you can send it again.`);
     } finally {
       setBusy(false);
     }
